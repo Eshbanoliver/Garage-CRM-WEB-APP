@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Reports - Garage Management</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>🔧 Garage Pro</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">📊 Dashboard</a></li>
+                <li><a href="customers.html">👥 Customers</a></li>
+                <li><a href="vehicles.html">🚗 Vehicles</a></li>
+                <li><a href="services.html">🔧 Services</a></li>
+                <li><a href="billing.html">💰 Billing</a></li>
+                <li><a href="reports.html" class="active">📈 Reports</a></li>
+                <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+            </ul>
+        </nav>
+        
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Reports & Analytics</h1>
+            </header>
+            
+            <div class="reports-grid">
+                <div class="report-card">
+                    <h3>📅 Daily Service Report</h3>
+                    <p>View services completed today</p>
+                    <div class="report-filters">
+                        <input type="date" id="dailyReportDate" value="2024-01-15">
+                        <button class="primary-btn" onclick="generateDailyReport()">Generate</button>
+                    </div>
+                </div>
+                
+                <div class="report-card">
+                    <h3>📊 Monthly Revenue Report</h3>
+                    <p>Monthly revenue breakdown</p>
+                    <div class="report-filters">
+                        <select id="monthlyReportMonth">
+                            <option value="2024-01">January 2024</option>
+                            <option value="2023-12">December 2023</option>
+                        </select>
+                        <button class="primary-btn" onclick="generateMonthlyReport()">Generate</button>
+                    </div>
+                </div>
+                
+                <div class="report-card">
+                    <h3>👨‍🔧 Mechanic Performance</h3>
+                    <p>Jobs completed by each mechanic</p>
+                    <div class="report-filters">
+                        <select id="mechanicReportPeriod">
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="year">This Year</option>
+                        </select>
+                        <button class="primary-btn" onclick="generateMechanicReport()">Generate</button>
+                    </div>
+                </div>
+                
+                <div class="report-card">
+                    <h3>🚗 Service Types Analysis</h3>
+                    <p>Most common service types</p>
+                    <div class="report-filters">
+                        <input type="date" id="serviceAnalysisFrom" placeholder="From">
+                        <input type="date" id="serviceAnalysisTo" placeholder="To">
+                        <button class="primary-btn" onclick="generateServiceAnalysis()">Generate</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="report-display" id="reportDisplay">
+                <div class="report-placeholder">
+                    <h3>📊 Select a report to view results</h3>
+                    <p>Choose from the report cards above to generate and view detailed analytics</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="./script.js"></script>
+</body>
+</html>

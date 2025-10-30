@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Billing - Garage Management</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>🔧 Garage Pro</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">📊 Dashboard</a></li>
+                <li><a href="customers.html">👥 Customers</a></li>
+                <li><a href="vehicles.html">🚗 Vehicles</a></li>
+                <li><a href="services.html">🔧 Services</a></li>
+                <li><a href="billing.html" class="active">💰 Billing</a></li>
+                <li><a href="reports.html">📈 Reports</a></li>
+                <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+            </ul>
+        </nav>
+        
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Billing System</h1>
+                <button class="primary-btn" onclick="openBillModal()">+ Generate Bill</button>
+            </header>
+            
+            <div class="search-section">
+                <input type="text" id="billSearch" placeholder="Search bills by number or customer..." class="search-input">
+                <button onclick="searchBills()" class="search-btn">Search</button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Bill #</th>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Vehicle</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="billsTableBody">
+                        <tr>
+                            <td>BILL001</td>
+                            <td>2024-01-15</td>
+                            <td>John Doe</td>
+                            <td>ABC123</td>
+                            <td>$150.00</td>
+                            <td><span class="status-badge paid">Paid</span></td>
+                            <td>
+                                <button class="view-btn" onclick="viewBill('BILL001')">View</button>
+                                <button class="primary-btn" onclick="printBill('BILL001')">Print</button>
+                                <button class="secondary-btn" onclick="downloadBill('BILL001')">PDF</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Bill Modal -->
+    <div id="billModal" class="modal large-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="billModalTitle">Generate Bill</h2>
+                <span class="close" onclick="closeBillModal()">&times;</span>
+            </div>
+            <form id="billForm">
+                <div class="bill-header-section">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="billNumber">Bill Number *</label>
+                            <input type="text" id="billNumber" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="billDate">Date *</label>
+                            <input type="date" id="billDate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="billServiceJob">Service Job *</label>
+                        <select id="billServiceJob" required onchange="loadServiceDetails()">
+                            <option value="">Select Service Job</option>
+                            <option value="JOB001">JOB001 - Oil Change (ABC123 - John Doe)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="customer-vehicle-info" id="customerVehicleInfo">
+                    <div class="info-section">
+                        <h3>Customer Information</h3>
+                        <p id="customerInfo">Select a service job to load customer details</p>
+                    </div>
+                    <div class="info-section">
+                        <h3>Vehicle Information</h3>
+                        <p id="vehicleInfo">Select a service job to load vehicle details</p>
+                    </div>
+                </div>
+                
+                <div class="bill-items-section">
+                    <h3>Bill Items</h3>
+                    <table class="bill-items-table">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Qty</th>
+                                <th>Unit Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="billItemsTable">
+                            <tr>
+                                <td colspan="4" class="no-items">No items added</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="bill-totals">
+                    <div class="totals-row">
+                        <span>Subtotal:</span>
+                        <span id="billSubtotal">$0.00</span>
+                    </div>
+                    <div class="totals-row">
+                        <span>Tax (10%):</span>
+                        <span id="billTax">$0.00</span>
+                    </div>
+                    <div class="totals-row total-amount">
+                        <span>Total Amount:</span>
+                        <span id="billTotal">$0.00</span>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" onclick="closeBillModal()">Cancel</button>
+                    <button type="submit" class="primary-btn">Generate Bill</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Vehicles - Garage Management</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>🔧 Garage Pro</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">📊 Dashboard</a></li>
+                <li><a href="customers.html">👥 Customers</a></li>
+                <li><a href="vehicles.html" class="active">🚗 Vehicles</a></li>
+                <li><a href="services.html">🔧 Services</a></li>
+                <li><a href="billing.html">💰 Billing</a></li>
+                <li><a href="reports.html">📈 Reports</a></li>
+                <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+            </ul>
+        </nav>
+        
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Vehicle Management</h1>
+                <button class="primary-btn" onclick="openVehicleModal()">+ Add Vehicle</button>
+            </header>
+            
+            <div class="search-section">
+                <input type="text" id="vehicleSearch" placeholder="Search vehicles by registration or owner..." class="search-input">
+                <button onclick="searchVehicles()" class="search-btn">Search</button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Registration</th>
+                            <th>Make</th>
+                            <th>Model</th>
+                            <th>Year</th>
+                            <th>Owner</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vehiclesTableBody">
+                        <tr>
+                            <td>ABC123</td>
+                            <td>Toyota</td>
+                            <td>Camry</td>
+                            <td>2020</td>
+                            <td>John Doe</td>
+                            <td>
+                                <button class="view-btn" onclick="viewServiceHistory('ABC123')">History</button>
+                                <button class="edit-btn" onclick="editVehicle('ABC123')">Edit</button>
+                                <button class="delete-btn" onclick="deleteVehicle('ABC123')">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="pagination">
+                <button class="page-btn">Previous</button>
+                <span class="page-info">Page 1 of 1</span>
+                <button class="page-btn">Next</button>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Vehicle Modal -->
+    <div id="vehicleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="vehicleModalTitle">Add Vehicle</h2>
+                <span class="close" onclick="closeVehicleModal()">&times;</span>
+            </div>
+            <form id="vehicleForm">
+                <div class="form-group">
+                    <label for="vehicleReg">Registration Number *</label>
+                    <input type="text" id="vehicleReg" required>
+                </div>
+                <div class="form-group">
+                    <label for="vehicleMake">Make *</label>
+                    <input type="text" id="vehicleMake" required>
+                </div>
+                <div class="form-group">
+                    <label for="vehicleModel">Model *</label>
+                    <input type="text" id="vehicleModel" required>
+                </div>
+                <div class="form-group">
+                    <label for="vehicleYear">Year *</label>
+                    <input type="number" id="vehicleYear" min="1900" max="2024" required>
+                </div>
+                <div class="form-group">
+                    <label for="vehicleOwner">Owner *</label>
+                    <select id="vehicleOwner" required>
+                        <option value="">Select Owner</option>
+                        <option value="1">John Doe</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" onclick="closeVehicleModal()">Cancel</button>
+                    <button type="submit" class="primary-btn">Save Vehicle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="./script.js"></script>
+</body>
+</html>

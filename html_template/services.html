@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Services - Garage Management</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>🔧 Garage Pro</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">📊 Dashboard</a></li>
+                <li><a href="customers.html">👥 Customers</a></li>
+                <li><a href="vehicles.html">🚗 Vehicles</a></li>
+                <li><a href="services.html" class="active">🔧 Services</a></li>
+                <li><a href="billing.html">💰 Billing</a></li>
+                <li><a href="reports.html">📈 Reports</a></li>
+                <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+            </ul>
+        </nav>
+        
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Service Management</h1>
+                <button class="primary-btn" onclick="openServiceModal()">+ New Service Job</button>
+            </header>
+            
+            <div class="filter-section">
+                <select id="statusFilter" onchange="filterServices()">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <input type="date" id="dateFilter" onchange="filterServices()">
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Job #</th>
+                            <th>Date</th>
+                            <th>Vehicle</th>
+                            <th>Customer</th>
+                            <th>Service Type</th>
+                            <th>Mechanic</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="servicesTableBody">
+                        <tr>
+                            <td>JOB001</td>
+                            <td>2024-01-15</td>
+                            <td>ABC123 - Toyota Camry</td>
+                            <td>John Doe</td>
+                            <td>Oil Change</td>
+                            <td>Mike Johnson</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                            <td>
+                                <button class="edit-btn" onclick="editService('JOB001')">Edit</button>
+                                <button class="view-btn" onclick="viewService('JOB001')">View</button>
+                                <button class="primary-btn" onclick="createBill('JOB001')">Bill</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Service Modal -->
+    <div id="serviceModal" class="modal large-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="serviceModalTitle">New Service Job</h2>
+                <span class="close" onclick="closeServiceModal()">&times;</span>
+            </div>
+            <form id="serviceForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobNumber">Job Number *</label>
+                        <input type="text" id="jobNumber" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="serviceDate">Date *</label>
+                        <input type="date" id="serviceDate" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="serviceVehicle">Vehicle *</label>
+                        <select id="serviceVehicle" required>
+                            <option value="">Select Vehicle</option>
+                            <option value="ABC123">ABC123 - Toyota Camry (John Doe)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="serviceMechanic">Assigned Mechanic *</label>
+                        <input type="text" id="serviceMechanic" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="serviceType">Service Type *</label>
+                    <select id="serviceType" required>
+                        <option value="">Select Service Type</option>
+                        <option value="regular">Regular Service</option>
+                        <option value="repair">Repair</option>
+                        <option value="oil-change">Oil Change</option>
+                        <option value="brake-service">Brake Service</option>
+                        <option value="tire-service">Tire Service</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="serviceDescription">Description</label>
+                    <textarea id="serviceDescription" rows="3"></textarea>
+                </div>
+                <div class="service-items-section">
+                    <h3>Service Items</h3>
+                    <div id="serviceItems">
+                        <div class="service-item">
+                            <input type="text" placeholder="Item/Part name" class="item-name">
+                            <input type="number" placeholder="Quantity" class="item-qty" min="1">
+                            <input type="number" placeholder="Unit Price" class="item-price" step="0.01">
+                            <button type="button" class="remove-item" onclick="removeServiceItem(this)">×</button>
+                        </div>
+                    </div>
+                    <button type="button" class="secondary-btn" onclick="addServiceItem()">+ Add Item</button>
+                </div>
+                <div class="form-group">
+                    <label for="laborCost">Labor Cost ($)</label>
+                    <input type="number" id="laborCost" step="0.01" min="0">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" onclick="closeServiceModal()">Cancel</button>
+                    <button type="submit" class="primary-btn">Save Service Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="./script.js"></script>
+</body>
+</html>
